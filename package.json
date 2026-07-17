@@ -1,0 +1,17 @@
+{
+  "name": "pi-9router-provider",
+  "version": "1.0.0",
+  "description": "9Router provider bridge for pi coding agent - dynamic model discovery from local 9router instance",
+  "main": "index.ts",
+  "type": "module",
+  "keywords": ["pi", "coding-agent", "9router", "provider", "ai", "models"],
+  "author": "yanralapdy",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yanralapdy/pi-9router-provider.git"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": ">=0.80.0"
+  }
+}
