@@ -51,7 +51,7 @@ export default async function (pi: ExtensionAPI) {
         contextWindow = 128000;
         maxTokens = 100000;
       } else if (m.id.includes("deepseek")) {
-        contextWindow = 128000;
+        contextWindow = 1000000;
         maxTokens = 32768;
       }
 
