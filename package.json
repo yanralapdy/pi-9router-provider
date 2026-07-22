@@ -1,6 +1,6 @@
 {
   "name": "pi-9router-provider",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "9Router provider bridge for pi coding agent - dynamic model discovery from local 9router instance",
   "main": "index.ts",
   "type": "module",
