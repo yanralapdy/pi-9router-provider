@@ -10,7 +10,7 @@ type RouterModel = {
 // 9Router: local OpenAI-compatible AI router (https://github.com/decolua/9router).
 // Dynamically fetches your connected models at startup. If you connect a new provider
 // in the 9router dashboard, just `/reload` in pi to auto-discover the new models.
-const NINEROUTER_KEY = process.env.NINEROUTER_KEY ?? process.env.PI_9ROUTER_KEY ?? "[REDACTED]";
+const NINEROUTER_KEY = process.env.NINEROUTER_KEY ?? process.env.PI_9ROUTER_KEY;
 const BASE_URL = process.env.NINEROUTER_URL ?? process.env.PI_9ROUTER_URL ?? "http://127.0.0.1:20128/v1";
 
 export function mapRouterModels(rawModels: RouterModel[]) {
@@ -60,6 +60,11 @@ export function mapRouterModels(rawModels: RouterModel[]) {
 }
 
 export default async function (pi: ExtensionAPI) {
+  if (!NINEROUTER_KEY) {
+    console.warn("[9router] NINEROUTER_KEY is not set; skipping provider registration");
+    return;
+  }
+
   try {
     const res = await fetch(`${BASE_URL}/models`, {
       headers: { Authorization: `Bearer ${NINEROUTER_KEY}` },
