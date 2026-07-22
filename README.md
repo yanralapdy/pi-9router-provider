@@ -56,9 +56,13 @@ Or symlink for local development:
 ln -s ~/sites/js/node/pi-9router-provider/index.ts ~/.pi/agent/extensions/9router.ts
 ```
 
-### 4. Update the API key
+### 4. Configure the API key
 
-Edit `index.ts` and replace `NINEROUTER_KEY` with your generated key, or set it via environment variable.
+Set `NINEROUTER_KEY` in your machine environment. For example, add it to a local secrets file that your shell sources:
+
+```bash
+export NINEROUTER_KEY="your-generated-key"
+```
 
 ### 5. Connect free providers
 
